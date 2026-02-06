@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #4075aa, #fad0c4);
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      max-width: 320px;
+      width: 100%;
+      z-index: 10;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 26px;
+      color: #e11d48;
+    }
+
+    p {
+      margin-bottom: 30px;
+      color: #444;
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #e11d48;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      background: #be123c;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #f1f1f1;
+      color: #333;
+      position: relative;
+    }
+
+    #message {
+      margin-top: 25px;
+      font-size: 18px;
+      display: none;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💘 Will you be my Valentine? 💘</h1>
+    <p>You can’t say no easily 😉</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="message">Yay! 💕 I knew you’d say yes 😍</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+
+    const funnyMessages = [
+      "Error 404: NO not accepted 🤭, Try Again!!"
+    ];
+
+    let msgIndex = 0;
+    let noEnabled = false;
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      message.style.color = '#16a34a';
+      message.textContent = 'Yay! 💕 I knew you’d say yes 😍';
+    });
+
+    // Enable NO button after 5 seconds
+    setTimeout(() => {
+      noEnabled = true;
+      noBtn.style.position = 'static';
+      noBtn.style.transform = 'translate(0, 0)';
+      noBtn.textContent = 'Okay… No 😅';
+    }, 5000);
+
+    noBtn.addEventListener('mouseover', () => {
+      if (!noEnabled) {
+        const x = Math.floor(Math.random() * 200) - 100;
+        const y = Math.floor(Math.random() * 200) - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+    });
+
+    noBtn.addEventListener('click', () => {
+      if (noEnabled) {
+        message.style.display = 'block';
+        message.style.color = '#dc2626';
+        message.textContent = funnyMessages[msgIndex];
+
+        // Restart the game after 2 seconds
+        setTimeout(() => {
+          message.style.display = 'none';
+          noEnabled = false;
+          noBtn.textContent = 'No 🙈';
+          noBtn.style.position = 'relative';
+          noBtn.style.transform = 'translate(0, 0)';
+
+          // Re-enable NO button after 5 seconds again
+          setTimeout(() => {
+            noEnabled = true;
+            noBtn.style.position = 'static';
+            noBtn.style.transform = 'translate(0, 0)';
+            noBtn.textContent = 'Okay… No 😅';
+          }, 5000);
+        }, 2000);
+      }
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
